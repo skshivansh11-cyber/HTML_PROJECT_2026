@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Red Dead Redemption II</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+color:white;
+font-family:'Bebas Neue',sans-serif;
+overflow-x:hidden;
+
+scroll-behavior:smooth;
+
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+/* INTRO OVERLAY */
+
+.intro-overlay{
+
+position:fixed;
+width:100%;
+height:100%;
+
+background:linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(20,15,10,0.92) 50%, rgba(0,0,0,0.95) 100%);
+
+z-index:9998;
+
+animation:introFade 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+
+box-shadow:inset 0 0 100px rgba(0,0,0,0.5);
+
+}
+
+@keyframes introFade{
+
+0%{
+opacity:1;
+visibility:visible;
+}
+
+95%{
+opacity:0.05;
+visibility:visible;
+}
+
+to{
+opacity:0;
+visibility:hidden;
+}
+
+}
+
+.time-gate{
+
+position:fixed;
+inset:0;
+
+background:rgba(0,0,0,0.85);
+
+backdrop-filter:blur(12px);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+
+animation:popupFadeIn 0.6s ease;
+
+box-shadow:inset 0 0 80px rgba(212,160,23,0.05);
+
+}
+
+@keyframes popupFadeIn{
+
+from{
+opacity:0;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+.time-box{
+
+background:linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(20,15,10,0.6) 50%, rgba(0,0,0,0.7) 100%);
+
+padding:50px 70px;
+
+border-radius:20px;
+
+border:2px solid rgba(212,160,23,0.5);
+
+text-align:center;
+
+animation:popupScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+box-shadow:0 20px 60px rgba(0,0,0,0.9), 0 0 50px rgba(212,160,23,0.25), inset 0 1px 0 rgba(255,255,255,0.1);
+
+backdrop-filter:blur(20px);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.time-box::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+right:0;
+
+bottom:0;
+
+background:repeating-linear-gradient(
+
+0deg,
+
+rgba(212,160,23,0.02) 0px,
+
+rgba(212,160,23,0.02) 1px,
+
+transparent 1px,
+
+transparent 2px
+
+);
+
+pointer-events:none;
+
+}
+
+.time-box > *{
+
+position:relative;
+
+z-index:1;
+
+}
+
+@keyframes popupScale{
+
+from{
+transform:scale(0.85);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+.time-box h1{
+
+font-size:46px;
+letter-spacing:4px;
+
+transition:0.5s ease;
+
+text-shadow:0 4px 20px rgba(0,0,0,0.8), 0 0 30px rgba(212,160,23,0.2);
+
+color:#e8d4a2;
+
+font-weight:900;
+
+}
+
+.time-box:hover h1{
+
+letter-spacing:6px;
+
+color:#ffd700;
+
+text-shadow:0 0 40px rgba(212,160,23,0.8), 0 4px 20px rgba(0,0,0,0.9);
+
+transform:scaleY(1.05);
+
+}
+
+.time-buttons{
+
+margin-top:30px;
+
+display:flex;
+gap:20px;
+justify-content:center;
+
+}
+
+.time-buttons button{
+
+padding:12px 30px;
+
+background:rgba(212,160,23,0.08);
+
+border:2px solid rgba(212,160,23,0.4);
+
+color:white;
+
+cursor:pointer;
+
+transition:0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+border-radius:6px;
+
+text-transform:uppercase;
+
+letter-spacing:2px;
+
+font-weight:bold;
+
+text-shadow:0 2px 10px rgba(0,0,0,0.6);
+
+position:relative;
+
+}
+
+.time-buttons button::before{
+
+content:'';
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+width:100%;
+
+height:100%;
+
+background:radial-gradient(circle, rgba(212,160,23,0.2) 0%, transparent 70%);
+
+transform:translate(-50%, -50%) scale(0);
+
+transition:0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+}
+
+.time-buttons button:hover{
+
+background:rgba(212,160,23,0.25);
+
+color:#d4a017;
+
+border-color:#d4a017;
+
+transform:translateY(-3px);
+
+box-shadow:0 8px 30px rgba(212,160,23,0.5), inset 0 0 20px rgba(212,160,23,0.1);
+
+}
+
+.time-buttons button:active{
+
+background:#d4a017;
+
+color:black;
+
+transform:translateY(-1px);
+
+}
+
+.time-gate.hide{
+
+opacity:0;
+pointer-events:none;
+transition:1s ease;
+
+}
+
+/* VIDEO */
+
+.bg-video{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+z-index:-3;
+
+transform:scale(1.2);
+filter:brightness(0.25) blur(8px) saturate(0.8);
+
+opacity:0;
+
+transition:3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+}
+
+.bg-video.active{
+
+opacity:1;
+transform:scale(1.05);
+filter:brightness(0.45) blur(0) saturate(1);
+
+}
+
+/* HEADER */
+
+.header{
+
+position:fixed;
+
+top:20px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:85%;
+
+padding:15px 30px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(20,15,10,0.45) 100%);
+
+backdrop-filter:blur(15px);
+
+border-radius:20px;
+
+z-index:1000;
+
+animation:slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+border:1.5px solid rgba(212,160,23,0.25);
+
+transition:0.6s ease;
+
+box-shadow:0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+
+}
+
+.header:hover{
+
+background:linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(30,20,15,0.55) 100%);
+
+border-color:rgba(212,160,23,0.4);
+
+box-shadow:0 8px 40px rgba(212,160,23,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+
+}
+
+@keyframes slideDown{
+
+from{
+transform:translateX(-50%) translateY(-30px);
+opacity:0;
+}
+
+to{
+transform:translateX(-50%) translateY(0);
+opacity:1;
+}
+
+}
+
+.header a{
+
+color:white;
+text-decoration:none;
+margin-left:30px;
+
+transition:0.4s ease;
+
+padding:8px 12px;
+
+border-radius:6px;
+
+}
+
+.header a:hover{
+
+color:#d4a017;
+
+background:rgba(212,160,23,0.1);
+
+text-shadow:0 0 10px rgba(212,160,23,0.5);
+
+}
+
+/* MUTE BUTTON */
+
+#muteBtn{
+
+background:rgba(212,160,23,0.1);
+
+border:2px solid rgba(212,160,23,0.3);
+
+color:white;
+
+padding:8px 15px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+transition:0.4s ease;
+
+font-size:16px;
+
+margin-left:auto;
+
+font-weight:bold;
+
+letter-spacing:1px;
+
+text-shadow:0 2px 10px rgba(0,0,0,0.6);
+
+}
+
+#muteBtn:hover{
+
+background:#d4a017;
+
+color:black;
+
+border-color:#d4a017;
+
+box-shadow:0 0 20px rgba(212,160,23,0.5);
+
+transform:translateY(-2px);
+
+}
+
+#muteBtn.muted{
+
+background:rgba(255,0,0,0.15);
+
+border-color:rgba(255,100,100,0.5);
+
+color:#ff8888;
+
+}
+
+#muteBtn.muted:hover{
+
+background:rgba(255,0,0,0.25);
+
+border-color:#ff8888;
+
+box-shadow:0 0 20px rgba(255,100,100,0.4);
+
+}
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:100px;
+
+letter-spacing:6px;
+
+opacity:0;
+
+transform:translateY(80px) scale(1.2);
+
+filter:blur(25px);
+
+transition:2.5s cubic-bezier(.22,1,.36,1);
+
+text-shadow:0 8px 40px rgba(0,0,0,0.7);
+
+}
+
+.hero:hover
+{
+  color: rgb(137, 21, 21);
+  letter-spacing: 2.2px;
+}
+
+.hero p{
+
+font-size:28px;
+
+color:rgba(255,255,255,0.6);
+
+opacity:0;
+
+transition:2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+text-shadow:0 4px 20px rgba(0,0,0,0.6);
+
+letter-spacing:2px;
+
+}
+
+.hero.active h1{
+
+opacity:1;
+
+transform:translateY(0) scale(1);
+
+filter:blur(0);
+
+text-shadow:0 8px 40px rgba(0,0,0,0.8);
+
+}
+
+.hero.active p{
+
+opacity:1;
+
+animation:floatText 3s ease-in-out infinite;
+
+}
+
+@keyframes floatText{
+
+0%, 100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+/* STORY */
+
+.story{
+
+padding:160px 20px;
+
+display:flex;
+justify-content:center;
+
+text-align:center;
+
+opacity:0;
+
+animation:fadeInUp 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards;
+
+}
+
+.story.active{
+
+opacity:1;
+
+}
+
+.story-box{
+
+max-width:700px;
+
+opacity:1;
+
+transform:scale(1);
+
+filter:blur(0);
+
+transition:2.2s;
+
+}
+
+.story:hover .story-box{
+
+transform:scale(1.02);
+
+}
+
+.story h2{
+
+font-size:60px;
+letter-spacing:5px;
+
+margin-bottom:40px;
+
+transition:0.5s ease;
+
+}
+
+.story:hover h2{
+
+letter-spacing:7px;
+
+color:#d4a017;
+
+text-shadow:0 0 20px rgba(212,160,23,0.4);
+
+}
+
+.story p{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:rgba(255,255,255,0.65);
+
+transition:0.4s ease;
+
+}
+
+.story:hover p{
+
+color:rgba(255,255,255,0.85);
+
+}
+
+/* QUOTE */
+
+.quote{
+
+height:60vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+opacity:0;
+
+animation:fadeInUp 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards;
+
+}
+
+.quote.active{
+
+opacity:1;
+
+}
+
+.quote h1{
+
+font-size:65px;
+
+max-width:900px;
+
+letter-spacing:4px;
+
+opacity:1;
+
+transform:scale(1);
+
+filter:blur(0);
+
+transition:2.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+text-shadow:0 4px 30px rgba(0,0,0,0.6);
+
+}
+
+.quote:hover h1{
+
+letter-spacing:6px;
+
+color:#d4a017;
+
+text-shadow:0 8px 40px rgba(212,160,23,0.3);
+
+}
+
+/* IMAGE SECTION */
+
+.image-section{
+
+height:100vh;
+
+position:relative;
+
+overflow:hidden;
+
+display:flex;
+align-items:center;
+
+}
+
+.image-section img{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+filter:brightness(0.4) contrast(1.1) saturate(1.1);
+
+transform:scale(1.3) translateX(0);
+
+transition:5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+z-index:1;
+
+}
+
+.image-section.active img{
+
+transform:scale(1) translateX(0);
+
+}
+
+.image-text{
+
+position:relative;
+
+z-index:2;
+
+left:80px;
+
+max-width:500px;
+
+opacity:0;
+
+transform:translateX(-40px);
+
+animation:slideInText 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards;
+
+text-shadow:0 4px 20px rgba(0,0,0,0.8);
+
+}
+
+@keyframes slideInText{
+
+from{
+opacity:0;
+transform:translateX(-40px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+
+}
+
+.image-text h1{
+
+font-size:60px;
+
+letter-spacing:3px;
+
+margin:0 0 20px 0;
+
+}
+
+.image-text p{
+
+font-size:20px;
+
+color:rgba(255,255,255,0.8);
+
+line-height:1.6;
+
+}
+
+.learn{
+
+margin-top:20px;
+
+padding:12px 30px;
+
+border:2px solid rgba(212,160,23,0.6);
+
+color:white;
+
+text-decoration:none;
+
+display:inline-block;
+
+transition:.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+background:rgba(212,160,23,0.05);
+
+text-shadow:0 2px 8px rgba(0,0,0,0.6);
+
+}
+
+.learn:hover{
+
+background:#d4a017;
+
+color:black;
+
+border-color:#d4a017;
+
+transform:translateY(-3px);
+
+box-shadow:0 8px 25px rgba(212,160,23,0.3);
+
+}
+
+/* DUST */
+
+.dust{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+z-index:-2;
+
+background-image:
+radial-gradient(rgba(255,200,100,0.15) 1px, transparent 1px),
+radial-gradient(rgba(180,140,80,0.1) 0.5px, transparent 0.5px);
+
+background-size:5px 5px, 3px 3px;
+
+opacity:0.08;
+
+animation:dustMove 180s linear infinite;
+
+filter:blur(1.5px);
+
+}
+
+@keyframes dustMove{
+
+from{transform:translateY(0);}
+
+to{transform:translateY(-1200px);}
+
+}
+
+/* FOG */
+
+.fog{
+
+position:fixed;
+
+width:200%;
+height:200%;
+
+pointer-events:none;
+
+z-index:-1;
+
+background:linear-gradient(180deg, 
+rgba(0,0,0,0.2) 0%,
+rgba(50,40,30,0.15) 50%,
+rgba(0,0,0,0.25) 100%),
+url("https://i.imgur.com/8wKQZ5M.png");
+
+opacity:.12;
+
+animation:fogMove 160s linear infinite;
+
+filter:blur(2px) brightness(0.9) contrast(0.95);
+
+}
+
+@keyframes fogMove{
+
+from{transform:translateX(0);}
+
+to{transform:translateX(-50%);}
+
+}
+
+/* VIGNETTE EFFECT FOR CINEMATIC LOOK */
+
+body::before{
+
+content:'';
+
+position:fixed;
+
+inset:0;
+
+background:radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+
+pointer-events:none;
+
+z-index:998;
+
+}
+
+body::after{
+
+content:'';
+
+position:fixed;
+
+inset:0;
+
+background:linear-gradient(180deg, 
+rgba(0,0,0,0.1) 0%,
+transparent 50%,
+rgba(0,0,0,0.15) 100%);
+
+pointer-events:none;
+
+z-index:998;
+
+animation:screenFlicker 0.15s infinite;
+
+}
+
+@keyframes screenFlicker{
+
+0%{opacity:0.97;}
+
+50%{opacity:0.99;}
+
+100%{opacity:0.97;}
+
+}
+
+@keyframes introFade{
+
+to{
+opacity:0;
+visibility:hidden;
+}
+
+
+}
+/* RATING BADGE */
+
+.rating-section{
+
+display:flex;
+justify-content:center;
+
+padding:120px 20px;
+
+opacity:0;
+
+animation:fadeInUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+
+}
+
+.rating-section.active{
+
+opacity:1;
+
+}
+
+.rating-box{
+
+text-align:center;
+
+background:rgba(0,0,0,0.55);
+
+padding:40px 70px;
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,0.1);
+
+backdrop-filter:blur(5px);
+
+transition:0.6s ease;
+
+}
+
+.rating-box:hover{
+
+border-color:rgba(212,160,23,0.5);
+
+background:rgba(0,0,0,0.6);
+
+box-shadow:0 8px 32px rgba(212,160,23,0.15);
+
+transform:translateY(-5px);
+
+}
+
+.rating-title{
+
+font-size:26px;
+
+letter-spacing:3px;
+
+opacity:0.7;
+
+transition:0.4s ease;
+
+}
+
+.rating-score{
+
+font-size:60px;
+
+color:#f5c518;
+
+margin:10px 0;
+
+animation:scoreGlow 2s ease-in-out infinite;
+
+}
+
+@keyframes scoreGlow{
+
+0%, 100%{
+text-shadow:0 0 10px rgba(245,197,24,0.5);
+}
+
+50%{
+text-shadow:0 0 20px rgba(245,197,24,0.8);
+}
+
+}
+
+.rating-sub{
+
+opacity:0.6;
+
+transition:0.4s ease;
+
+}
+
+
+/* STORY */
+
+.story-expanded{
+
+max-width:900px;
+
+margin:auto;
+
+padding:140px 20px;
+
+text-align:center;
+
+opacity:0;
+
+animation:fadeInUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+
+}
+
+.story-expanded.active{
+
+opacity:1;
+
+}
+
+.story-expanded h2{
+
+font-size:60px;
+
+letter-spacing:4px;
+
+margin-bottom:40px;
+
+transition:0.5s ease;
+
+}
+
+.story-expanded:hover h2{
+
+letter-spacing:6px;
+
+color:#d4a017;
+
+}
+
+.story-expanded p{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:rgba(255,255,255,0.65);
+
+transition:0.4s ease;
+
+}
+
+
+/* DESCRIPTION */
+
+.description{
+
+max-width:900px;
+
+margin:auto;
+
+padding:140px 20px;
+
+text-align:center;
+
+opacity:0;
+
+animation:fadeInUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+
+}
+
+.description.active{
+
+opacity:1;
+
+}
+
+.description h2{
+
+font-size:60px;
+
+margin-bottom:40px;
+
+transition:0.5s ease;
+
+letter-spacing:3px;
+
+}
+
+.description:hover h2{
+
+letter-spacing:5px;
+
+color:#d4a017;
+
+}
+
+.description p{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:rgba(255,255,255,0.65);
+
+transition:0.4s ease;
+
+}
+
+
+/* SYSTEM REQUIREMENTS */
+
+.system-req{
+
+padding:140px 20px;
+
+text-align:center;
+
+opacity:0;
+
+animation:fadeInUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+
+}
+
+.system-req.active{
+
+opacity:1;
+
+}
+
+.system-req h2{
+
+font-size:60px;
+
+margin-bottom:40px;
+
+transition:0.5s ease;
+
+letter-spacing:3px;
+
+}
+
+.system-req:hover h2{
+
+letter-spacing:5px;
+
+color:#d4a017;
+
+}
+
+.req-container{
+
+display:flex;
+justify-content:center;
+
+gap:60px;
+
+flex-wrap:wrap;
+
+margin-top:60px;
+
+}
+
+.req-box{
+
+background:rgba(0,0,0,0.6);
+
+padding:40px;
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,0.1);
+
+width:260px;
+
+transition:0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+backdrop-filter:blur(5px);
+
+}
+
+.req-box:hover{
+
+border-color:rgba(212,160,23,0.5);
+
+background:rgba(0,0,0,0.7);
+
+box-shadow:0 8px 32px rgba(212,160,23,0.2);
+
+transform:translateY(-8px);
+
+}
+
+.req-box h3{
+
+font-size:32px;
+
+margin-bottom:20px;
+
+transition:0.4s ease;
+
+color:#f5c518;
+
+}
+
+.req-box:hover h3{
+
+text-shadow:0 0 15px rgba(212,160,23,0.6);
+
+}
+
+.req-box ul{
+
+list-style:none;
+padding:0;
+
+}
+
+.req-box li{
+
+margin:10px 0;
+
+opacity:0.7;
+
+transition:0.3s ease;
+
+}
+
+.req-box:hover li{
+
+opacity:0.95;
+
+}
+
+@keyframes fadeInUp{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+/* GALLERY */
+
+.gallery{
+
+padding:140px 20px;
+
+text-align:center;
+
+opacity:0;
+
+animation:fadeInUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+
+}
+
+.gallery.active{
+
+opacity:1;
+
+}
+
+.gallery h2{
+
+font-size:60px;
+
+margin-bottom:60px;
+
+transition:0.5s ease;
+
+letter-spacing:3px;
+
+}
+
+.gallery:hover h2{
+
+letter-spacing:5px;
+
+color:#d4a017;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:20px;
+
+}
+
+.gallery-grid img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+transition:0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+filter:brightness(0.6) contrast(1.05);
+
+border-radius:8px;
+
+border:1px solid rgba(212,160,23,0.2);
+
+cursor:pointer;
+
+opacity:0;
+
+animation:fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+}
+
+.gallery-grid img:nth-child(1){
+animation-delay:0.1s;
+}
+
+.gallery-grid img:nth-child(2){
+animation-delay:0.2s;
+}
+
+.gallery-grid img:nth-child(3){
+animation-delay:0.3s;
+}
+
+.gallery-grid img:nth-child(4){
+animation-delay:0.4s;
+}
+
+.gallery-grid img:nth-child(5){
+animation-delay:0.5s;
+}
+
+.gallery-grid img:nth-child(6){
+animation-delay:0.6s;
+}
+
+.gallery-grid img:hover{
+
+transform:scale(1.08) rotate(1deg);
+
+filter:brightness(1) contrast(1.15) saturate(1.2);
+
+border-color:rgba(212,160,23,0.6);
+
+box-shadow:0 15px 40px rgba(212,160,23,0.25);
+
+}
+
+/* RATING BADGE */
+
+.rating-section{
+
+display:flex;
+justify-content:center;
+
+padding:120px 20px;
+
+}
+
+.rating-box{
+
+text-align:center;
+
+background:rgba(0,0,0,0.55);
+
+padding:40px 70px;
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,0.1);
+
+}
+
+.rating-title{
+
+font-size:26px;
+
+letter-spacing:3px;
+
+opacity:0.7;
+
+}
+
+.rating-score{
+
+font-size:60px;
+
+color:#f5c518;
+
+margin:10px 0;
+
+}
+
+.rating-sub{
+
+opacity:0.6;
+
+}
+
+
+/* STORY */
+
+.story-expanded{
+
+max-width:900px;
+
+margin:auto;
+
+padding:140px 20px;
+
+text-align:center;
+
+}
+
+.story-expanded h2{
+
+font-size:60px;
+
+letter-spacing:4px;
+
+margin-bottom:40px;
+
+}
+
+.story-expanded p{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:rgba(255,255,255,0.65);
+
+}
+
+
+/* DESCRIPTION */
+
+.description{
+
+max-width:900px;
+
+margin:auto;
+
+padding:140px 20px;
+
+text-align:center;
+
+}
+
+.description h2{
+
+font-size:60px;
+
+margin-bottom:40px;
+
+}
+
+.description p{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:rgba(255,255,255,0.65);
+
+}
+
+
+/* SYSTEM REQUIREMENTS */
+
+.system-req{
+
+padding:140px 20px;
+
+text-align:center;
+
+}
+
+.req-container{
+
+display:flex;
+justify-content:center;
+
+gap:60px;
+
+flex-wrap:wrap;
+
+margin-top:60px;
+
+}
+
+.req-box{
+
+background:rgba(0,0,0,0.6);
+
+padding:40px;
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,0.1);
+
+width:260px;
+
+}
+
+.req-box h3{
+
+font-size:32px;
+
+margin-bottom:20px;
+
+}
+
+.req-box ul{
+
+list-style:none;
+padding:0;
+
+}
+
+.req-box li{
+
+margin:10px 0;
+
+opacity:0.7;
+
+}
+
+
+/* GALLERY */
+
+.gallery{
+
+padding:140px 20px;
+
+text-align:center;
+
+opacity:0;
+
+animation:fadeInUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+
+}
+
+.gallery.active{
+
+opacity:1;
+
+}
+
+.gallery h2{
+
+font-size:60px;
+
+margin-bottom:60px;
+
+transition:0.5s ease;
+
+letter-spacing:3px;
+
+}
+
+.gallery:hover h2{
+
+letter-spacing:5px;
+
+color:#d4a017;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:20px;
+
+}
+
+.gallery-grid img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+transition:0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+filter:brightness(0.6) contrast(1.05);
+
+border-radius:8px;
+
+border:1px solid rgba(212,160,23,0.2);
+
+cursor:pointer;
+
+}
+
+.gallery-grid img:hover{
+
+transform:scale(1.08) rotate(1deg);
+
+filter:brightness(1) contrast(1.15) saturate(1.2);
+
+border-color:rgba(212,160,23,0.6);
+
+box-shadow:0 15px 40px rgba(212,160,23,0.25);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="intro-overlay"></div>
+
+<!-- ENTRY POPUP -->
+
+<div class="time-gate" id="timeGate">
+
+<div class="time-box">
+
+<h1>READY TO GO BACK IN TIME?</h1>
+
+<div class="time-buttons">
+
+<button id="enter">YES</button>
+<button id="leave">NO</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO -->
+
+<video autoplay muted loop playsinline class="bg-video" id="video">
+<source src="RDR2.mp4" type="video/mp4">
+</video>
+
+<div class="dust"></div>
+<div class="fog"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+<source src="111.mp3" type="audio/mpeg">
+</audio>
+
+<header class="header">
+
+<h2>PERCEPTION</h2>
+
+<nav>
+
+<a href="Project.html">Home</a>
+<a href="#">Story</a>
+<a href="#">World</a>
+
+<button id="muteBtn">🔊 SOUND ON</button>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+  
+
+<h1>RED DEAD REDEMPTION II</h1>
+<p>An epic tale of loyalty, survival, and redemption.</p>
+
+</section>
+
+
+<!-- IMDB STYLE RATING -->
+
+<section class="rating-section reveal">
+
+<div class="rating-box">
+
+<div class="rating-title">IMDb Rating</div>
+
+<div class="rating-score">
+⭐ 9.7 / 10
+</div>
+
+<p class="rating-sub">
+Based on thousands of player and critic reviews.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- STORY SECTION -->
+
+<section class="story-expanded reveal">
+
+<h2>Story</h2>
+
+<p>
+
+America, 1899.  
+The end of the Wild West era has begun.
+
+After a robbery goes badly wrong in the western town of Blackwater,
+Arthur Morgan and the Van der Linde gang are forced to flee.
+
+With federal agents and bounty hunters closing in, the gang must rob,
+steal and fight their way across the rugged heartland of America
+in order to survive.
+
+As internal divisions threaten to tear the gang apart,
+Arthur must make a choice between his own ideals
+and loyalty to the gang who raised him.
+
+</p>
+
+</section>
+
+
+<!-- DESCRIPTION -->
+
+<section class="description reveal">
+
+<h2>About The Game</h2>
+
+<p>
+
+Red Dead Redemption II is an epic tale of life in America at the dawn
+of the modern age.
+
+Rockstar Games created one of the most immersive open worlds ever made,
+where every character, town, and wilderness area tells its own story.
+
+Ride across vast plains, snowy mountains, dense forests and dusty towns
+while shaping Arthur Morgan's journey through choices that define
+his honor and legacy.
+
+</p>
+
+</section>
+
+
+<!-- SYSTEM REQUIREMENTS -->
+
+<section class="system-req reveal">
+
+<h2>System Requirements (PC)</h2>
+
+<div class="req-container">
+
+<div class="req-box">
+
+<h3>Minimum</h3>
+
+<ul>
+
+<li>OS: Windows 10 64-bit</li>
+<li>CPU: Intel Core i5-2500K</li>
+<li>RAM: 8 GB</li>
+<li>GPU: GTX 770 / Radeon R9 280</li>
+<li>Storage: 150 GB</li>
+
+</ul>
+
+</div>
+
+
+<div class="req-box">
+
+<h3>Recommended</h3>
+
+<ul>
+
+<li>OS: Windows 10 64-bit</li>
+<li>CPU: Intel Core i7-4770K</li>
+<li>RAM: 12 GB</li>
+<li>GPU: GTX 1060 / RX 480</li>
+<li>Storage: 150 GB SSD</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="gallery reveal">
+
+<h2>Gallery</h2>
+
+<div class="gallery-grid">
+
+<img src="rdr11.jpg">
+<img src="rdr22.jpg">
+<img src="rdr33.jpg">
+<img src="rdr44.jpg">
+<img src="rdr88.jpg">
+<img src="rdr66.jpg">
+
+</div>
+
+</section>
+
+
+<section class="story">
+
+<div class="story-box">
+
+<h2>The End of the Wild West</h2>
+
+<p>
+
+America, 1899.
+
+The age of outlaws is dying.
+
+Lawmen hunt the last remaining gangs across the frontier.
+
+Arthur Morgan and the Van der Linde gang fight to survive in a world that no longer wants them.
+
+</p>
+
+</div>
+
+</section>
+
+<section class="quote">
+
+<h1>"We're thieves in a world that don't want us no more."</h1>
+
+</section>
+
+<section class="image-section">
+
+<img src="rdr2world.jpg">
+
+<div class="image-text">
+
+<h1>Explore The Frontier</h1>
+
+<p>
+
+Ride across mountains, forests, deserts, and towns in one of the most immersive worlds ever created.
+
+</p>
+
+<a href="https://www.rockstargames.com/reddeadredemption2/" class="learn">Visit Rockstar</a>
+
+</div>
+
+</section>
+
+<script>
+
+/* ENTRY POPUP */
+
+const gate=document.getElementById("timeGate")
+const enter=document.getElementById("enter")
+const leave=document.getElementById("leave")
+const bgMusic=document.getElementById("bgMusic")
+const muteBtn=document.getElementById("muteBtn")
+
+let isMuted=false
+
+// PLAY MUSIC ON YES CLICK
+enter.onclick=()=>{
+
+gate.classList.add("hide")
+
+document.getElementById("video").classList.add("active")
+
+document.querySelector(".hero").classList.add("active")
+
+// Play background music
+bgMusic.play().catch(e=>console.log("Audio play failed:",e))
+
+}
+
+leave.onclick=()=>{
+
+window.location.href="index.html"
+
+}
+
+// MUTE BUTTON FUNCTIONALITY
+muteBtn.onclick=(e)=>{
+
+e.preventDefault()
+
+isMuted=!isMuted
+
+if(isMuted){
+
+bgMusic.pause()
+
+muteBtn.classList.add("muted")
+
+muteBtn.textContent="🔇 SOUND OFF"
+
+}else{
+
+bgMusic.play().catch(e=>console.log("Audio play failed:",e))
+
+muteBtn.classList.remove("muted")
+
+muteBtn.textContent="🔊 SOUND ON"
+
+}
+
+}
+
+/* SMOOTH REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(e=>{
+
+if(e.isIntersecting){
+
+e.target.classList.add("active")
+
+}
+
+})
+
+},{threshold:.3})
+
+document.querySelectorAll("section").forEach(sec=>observer.observe(sec))
+
+</script>
+
+</body>
+
+</html>
+
