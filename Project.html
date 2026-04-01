@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERCEPTION</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 💀 AGE GATE -->
+<div class="age-gate" id="ageGate">
+  <div class="age-box">
+    <h1>ARE YOU 17+ ?</h1>
+    <p>This experience contains disturbing content</p>
+
+    <div class="age-buttons">
+      <button id="enterBtn">ENTER</button>
+      <button id="leaveBtn" class="leave">LEAVE</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🎧 AUDIO -->
+<audio id="music" loop>
+  <source src="123.mp3" type="audio/mp3">
+</audio>
+  
+<!-- INTRO -->
+<div class="intro-overlay"></div>
+
+<!-- VIDEO -->
+<video autoplay muted loop playsinline class="background-video">
+  <source src="BG.mp4" type="video/mp4">
+</video>
+
+<div class="fade-video"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <h2>PERCEPTION</h2>
+  <nav class="nav-links">
+    <a href="#">Home</a>
+    <a href="#games">Games</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="entry-text">FABERGASTED EXPERIENCES</h1>
+</section>
+
+<!-- IMAGE SECTION -->
+<section class="image-text-section">
+  <div class="image-1 reveal">
+    <img src="Image-1.png">
+  </div>
+  <div class="side-text reveal">
+    <h1>Ready To Dive In?</h1>
+  </div>
+</section>
+
+<div class="animated-hr reveal"></div>
+
+<!-- HIGHLIGHT -->
+<section class="hero small">
+  <div class="highlight-text reveal">
+    <h1>No One Walks Away</h1>
+  </div>
+</section>
+
+<!-- CINEMATIC QUOTE -->
+<section class="cinematic-quote reveal">
+  <p class="quote-text">
+    "Some journeys change you forever.  
+    Others consume you completely."
+  </p>
+</section>
+
+<!-- STORY PARAGRAPH -->
+<section class="story-section reveal">
+  <div class="story-container">
+    <h2>The Experience</h2>
+    <p>
+      Stories are not meant to be watched.  
+      They are meant to be lived.
+      <br><br>
+      Every world hides something beneath the surface —
+      broken souls, forgotten truths, and choices
+      that haunt you long after the screen fades to black.
+      <br><br>
+      Step inside.
+      The experience begins now.
+    </p>
+  </div>
+</section>
+
+<!-- CINEMATIC DIVIDER -->
+<section class="experience-divider reveal">
+  <h1>THE EXPERIENCE AWAITS</h1>
+</section>
+
+<!-- PARTICLE LAYER -->
+<div class="particles"></div>
+
+<!-- FOG LAYERS -->
+<div class="fog fog1"></div>
+<div class="fog fog2"></div>
+
+<!-- GAMES -->
+<section id="games" class="games-showcase">
+
+  <!-- RDR2 -->
+  <div class="game-feature reveal">
+    <img src="rdr2.jpg" class="game-bg">
+    <div class="game-content">
+      <h1>Red Dead Redemption II</h1>
+      <p>An epic tale of survival and loyalty.</p>
+      <a href="rdr2.html" class="learn-btn">Enter World</a>
+    </div>
+  </div>
+
+  <!-- OUTLAST -->
+  <div class="game-feature reveal">
+    <img src="o2.jpg" class="game-bg">
+    <div class="game-content">
+      <h1>Outlast II</h1>
+      <p>Descend into madness and fear.</p>
+      <a href="outlast.html" class="learn-btn">Enter World</a>
+    </div>
+  </div>
+
+  <!-- TLOU -->
+  <div class="game-feature reveal">
+    <img src="tlou.jpg" class="game-bg">
+    <div class="game-content">
+      <h1>The Last of Us</h1>
+      <p>A brutal journey of survival.</p>
+      <a href="tlou.html" class="learn-btn">Enter World</a>
+    </div>
+  </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const ageGate = document.getElementById("ageGate");
+  const enterBtn = document.getElementById("enterBtn");
+  const leaveBtn = document.getElementById("leaveBtn");
+  const music = document.getElementById("music");
+
+  /* BUTTONS FIXED */
+  enterBtn.addEventListener("click", () => {
+    music.play().catch(()=>{});
+    ageGate.classList.add("hide");
+  });
+
+  leaveBtn.addEventListener("click", () => {
+    window.location.href = "https://google.com";
+  });
+
+  /* REVEAL */
+  const reveals = document.querySelectorAll(".reveal");
+
+  function revealOnScroll() {
+    const trigger = window.innerHeight * 0.85;
+
+    reveals.forEach((el, index) => {
+      const top = el.getBoundingClientRect().top;
+
+      if (top < trigger) {
+        setTimeout(() => {
+          el.classList.add("active");
+        }, index * 120);
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealOnScroll);
+
+  window.addEventListener("load", () => {
+    document.querySelector(".background-video").classList.add("active");
+    document.querySelector(".entry-text").classList.add("active");
+    revealOnScroll();
+  });
+
+  /* VIDEO EFFECT */
+  window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+
+    document.querySelector(".fade-video").style.opacity =
+      Math.min(scrollY / 400, 1);
+
+    document.querySelector(".background-video").style.transform =
+      `scale(1.05) translateY(${scrollY * 0.15}px)`;
+  });
+
+});
+</script>
+
+</body>
+</html>

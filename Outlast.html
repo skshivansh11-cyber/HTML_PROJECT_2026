@@ -1,0 +1,779 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Outlast II</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:black;
+color:white;
+font-family:'Montserrat',sans-serif;
+overflow-x:hidden;
+}
+
+/* GRAIN OVERLAY */
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+background:url("https://grainy-gradients.vercel.app/noise.svg");
+opacity:.07;
+pointer-events:none;
+z-index:999;
+}
+
+/* ENTRY GATE */
+
+.entry-gate{
+
+position:fixed;
+inset:0;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(12px);
+
+z-index:2000;
+
+animation:gateFade 1s;
+
+}
+
+@keyframes gateFade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.entry-box{
+
+padding:60px 90px;
+
+border:1px solid rgba(255,255,255,.15);
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(20px);
+
+text-align:center;
+
+animation:boxZoom 1.2s;
+
+}
+
+@keyframes boxZoom{
+
+0%{
+opacity:0;
+transform:scale(.7)
+}
+
+100%{
+opacity:1;
+transform:scale(1)
+}
+
+}
+
+.entry-box h2{
+
+font-family:'Bebas Neue';
+
+letter-spacing:4px;
+
+font-size:48px;
+
+margin-bottom:40px;
+
+}
+
+.entry-buttons button{
+
+padding:14px 50px;
+
+margin:10px;
+
+border:1px solid white;
+
+background:transparent;
+
+color:white;
+
+font-family:'Bebas Neue';
+
+letter-spacing:2px;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.entry-buttons button:hover{
+
+background:white;
+color:black;
+
+}
+
+/* NAV */
+
+nav{
+
+position:fixed;
+top:0;
+width:100%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:25px 70px;
+
+z-index:50;
+
+background:linear-gradient(to bottom,black,transparent);
+
+}
+
+nav h1{
+
+font-family:'Bebas Neue';
+font-size:28px;
+letter-spacing:3px;
+
+}
+
+nav a{
+
+text-decoration:none;
+color:white;
+
+margin-left:30px;
+
+opacity:.6;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+opacity:1;
+}
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+
+text-align:center;
+
+position:relative;
+
+overflow:hidden;
+
+opacity:0;
+transform:translateY(40px);
+transition:1.5s;
+
+}
+
+.hero.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+.hero video{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+z-index:-2;
+
+filter:brightness(.4);
+
+}
+
+.hero:after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:radial-gradient(circle,transparent,black 80%);
+
+z-index:-1;
+
+}
+
+.logo{
+
+width:450px;
+
+margin-bottom:20px;
+
+animation:float 6s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+
+}
+
+.hero h2{
+
+font-family:'Bebas Neue';
+
+font-size:70px;
+
+letter-spacing:5px;
+
+}
+
+/* PARALLAX SECTIONS */
+
+.parallax{
+
+height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+
+background-size:cover;
+background-position:center;
+
+background-attachment:fixed;
+
+position:relative;
+
+}
+
+.parallax:after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:rgba(0,0,0,.65);
+
+}
+
+.parallax-content{
+
+position:relative;
+
+max-width:900px;
+
+}
+
+.parallax h2{
+
+font-family:'Bebas Neue';
+
+font-size:60px;
+
+margin-bottom:20px;
+
+}
+
+.parallax p{
+
+font-size:18px;
+line-height:1.6;
+
+}
+
+/* GALLERY */
+
+.gallery{
+
+padding:160px 0;
+
+text-align:center;
+
+}
+
+.gallery h2{
+
+font-family:'Bebas Neue';
+font-size:55px;
+
+margin-bottom:60px;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:20px;
+
+width:90%;
+
+margin:auto;
+
+}
+
+.gallery img{
+
+width:100%;
+height:200px;
+
+object-fit:cover;
+
+filter:brightness(.75);
+
+transition:.5s;
+
+}
+
+.gallery img:hover{
+
+transform:scale(1.05);
+
+filter:brightness(1);
+
+}
+
+/* STEAM BUTTON */
+
+.steam{
+
+text-align:center;
+
+padding:180px 0;
+
+}
+
+.steam h2{
+
+font-family:'Bebas Neue';
+
+font-size:60px;
+
+margin-bottom:40px;
+
+}
+
+.steam a{
+
+padding:22px 70px;
+
+border:1px solid #7b0000;
+
+color:#ff4040;
+
+text-decoration:none;
+
+font-family:'Bebas Neue';
+
+letter-spacing:3px;
+
+font-size:26px;
+
+transition:.4s;
+
+}
+
+.steam a:hover{
+
+background:#7b0000;
+color:white;
+
+}
+
+/* REQUIREMENTS */
+
+/* REQUIREMENTS */
+
+.requirements{
+
+padding:220px 0;
+text-align:center;
+
+}
+
+.requirements h2{
+
+font-family:'Bebas Neue';
+font-size:60px;
+letter-spacing:3px;
+margin-bottom:100px;
+
+}
+
+/* WRAPPER */
+
+.spec-wrapper{
+
+display:flex;
+justify-content:center;
+gap:120px;
+flex-wrap:wrap;
+
+}
+
+/* COLUMN */
+
+.spec-column{
+
+width:300px;
+
+}
+
+.spec-column h3{
+
+font-family:'Bebas Neue';
+font-size:32px;
+
+letter-spacing:3px;
+
+margin-bottom:30px;
+
+color:#ff4040;
+
+}
+
+/* CARDS */
+
+.spec-card{
+
+background:rgba(255,255,255,.03);
+
+padding:35px;
+
+margin-bottom:25px;
+
+font-size:18px;
+
+letter-spacing:1px;
+
+transition:.35s;
+
+position:relative;
+
+}
+
+.spec-card span{
+
+display:block;
+
+margin-top:8px;
+
+font-size:20px;
+
+color:white;
+
+}
+
+/* HOVER EFFECT */
+
+.spec-card:hover{
+
+transform:translateY(-10px);
+
+background:rgba(255,255,255,.07);
+
+box-shadow:0 0 25px rgba(255,0,0,.3);
+
+}
+
+.req-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:40px;
+
+width:80%;
+
+margin:auto;
+
+}
+
+.req{
+
+padding:40px;
+
+background:rgba(255,255,255,.04);
+
+transition:.4s;
+
+}
+
+.req:hover{
+
+transform:translateY(-10px);
+background:rgba(255,255,255,.08);
+
+}
+
+/* FOOTER */
+
+footer{
+
+text-align:center;
+padding:100px;
+opacity:.6;
+font-size:14px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ENTRY POPUP -->
+
+<div class="entry-gate" id="entryGate">
+
+<div class="entry-box">
+
+<h2>ARE YOU READY?</h2>
+
+<div class="entry-buttons">
+
+<button id="enterBtn">ENTER</button>
+
+<button onclick="window.location.href='project.html'">
+LEAVE
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="o2-theme.mp3">
+</audio>
+
+<nav>
+
+<h1>OUTLAST II</h1>
+
+<div>
+
+<a href="#story">Story</a>
+<a href="#gallery">Gallery</a>
+<a href="#requirements">Specs</a>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+
+<video autoplay muted loop>
+<source src="o2-bg.mp4">
+</video>
+
+<img class="logo" src="ol-logo.png">
+
+<h2>DESCEND INTO MADNESS</h2>
+
+</section>
+
+<!-- STORY -->
+
+<section class="parallax" id="story"
+style="background-image:url('o2-1.jpg')">
+
+<div class="parallax-content">
+
+<h2>THE EXPERIENCE</h2>
+
+<p>
+Outlast II is a first-person psychological survival horror game by Red Barrels. Stranded in a remote desert village, you must uncover the terrifying secrets of a fanatical cult while surviving relentless threats. With only a camera to guide you through the darkness, fear, faith, and madness collide in a brutal fight for survival.
+</p>
+
+</div>
+
+</section>
+
+<section class="parallax"
+style="background-image:url('o2-2.jpg')">
+
+<div class="parallax-content">
+
+<h2>THE STORY</h2>
+
+<p>
+You play as Blake Langermann, a journalist investigating the mysterious murder of a pregnant woman in rural Arizona. Searching for answers with your wife Lynn, you crash near a secluded cult settlement called Temple Gate. As reality fractures, you must navigate terror, religious extremism, and haunting memories to uncover the truth.
+</p>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+<h2>GALLERY</h2>
+
+<div class="gallery-grid">
+
+<img src="o2-1.jpg">
+<img src="o2-2.jpg">
+<img src="o2-3.jpg">
+<img src="o2-4.jpg">
+<img src="o2-5.jpg">
+<img src="o2-6.png">
+<img src="o2-7.jpg">
+<img src="o2-8.png">
+
+</div>
+
+</section>
+
+<!-- STEAM -->
+
+<section class="steam">
+
+<h2>PLAY OUTLAST II</h2>
+
+<a href="https://store.steampowered.com/app/414700/Outlast_2/" target="_blank">
+BUY ON STEAM
+</a>
+
+</section>
+
+<!-- REQUIREMENTS -->
+
+<section class="requirements" id="requirements">
+
+<h2>SYSTEM REQUIREMENTS</h2>
+
+<div class="spec-wrapper">
+
+<div class="spec-column">
+
+<h3>MINIMUM</h3>
+
+<div class="spec-card">
+CPU
+<span>Intel Core i3</span>
+</div>
+
+<div class="spec-card">
+RAM
+<span>4 GB</span>
+</div>
+
+<div class="spec-card">
+GPU
+<span>GTX 260</span>
+</div>
+
+</div>
+
+
+<div class="spec-column">
+
+<h3>RECOMMENDED</h3>
+
+<div class="spec-card">
+CPU
+<span>Intel Core i5</span>
+</div>
+
+<div class="spec-card">
+RAM
+<span>8 GB</span>
+</div>
+
+<div class="spec-card">
+GPU
+<span>GTX 660</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</footer>
+
+<script>
+
+const gate=document.getElementById("entryGate")
+const music=document.getElementById("music")
+const hero=document.getElementById("hero")
+
+document.getElementById("enterBtn").onclick=()=>{
+
+gate.style.opacity="0"
+
+setTimeout(()=>{
+gate.style.display="none"
+hero.classList.add("show")
+},700)
+
+music.play().catch(()=>{})
+
+}
+
+</script>
+
+</body>
+</html>
+```
